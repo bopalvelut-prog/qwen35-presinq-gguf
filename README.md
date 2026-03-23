@@ -1,65 +1,67 @@
-# Qwen3.5-0.8B PreSINQ GGUF
+# Qwen3.5 PreSINQ GGUF
 
-PreSINQ (Sinkhorn-Normalized Quantization) scripts for [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) - creates optimized GGUF models for chatting.
+PreSINQ (Sinkhorn-Normalized Quantization) for [Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-0.8B) models.
 
 Based on [Huawei CSL's SINQ](https://github.com/huawei-csl/SINQ) algorithm.
 
 ## What is PreSINQ?
 
-PreSINQ is a model-agnostic reparameterization that applies Sinkhorn-inspired normalization to model weights, making them easier to quantize with minimal quality loss. It's mathematically identical to the original model (no output change).
+PreSINQ applies Sinkhorn-inspired normalization to model weights, making them easier to quantize. Mathematically identical to the original model (no output change).
 
 - ~0.5-1.5 better perplexity vs standard quantization
 - Works with GGUF, AWQ, GPTQ formats
-- 2x faster than HQQ, 31x faster than AWQ/GPTQ
 
-## Quick Start
+## Qwen3.5 Architecture Note
+
+Qwen3.5 uses a **mixed architecture**:
+- **Linear attention layers** (Gated DeltaNet) - 18 layers
+- **Full attention layers** (standard transformers) - 6 layers
+
+PreSINQ applies normalization to:
+- Standard attention QKV and output projections (full attention layers)
+- MLP gate/up/down projections (all layers)
+
+## CPU-Compatible Script
+
+`presinq_qwen35_cpu.py` - Works without CUDA GPU.
 
 ```bash
-# Clone this repo
-git clone https://github.com/bopalvelut-prog/qwen35-presinq-gguf.git
-cd qwen35-presinq-gguf
-
 # Clone dependencies
 git clone https://github.com/huawei-csl/SINQ.git
-git clone https://github.com/ggerganov/llama.cpp.git
 
-# Build llama.cpp
-cd llama.cpp && mkdir build && cd build
-cmake .. -DLLAMA_CUBLAS=ON && make -j$(nproc)
-cd ../..
+# Install
+pip install torch transformers tqdm numpy accelerate sentencepiece
 
-# Install Python deps
-pip install torch transformers tqdm numpy
-
-# Run PreSINQ
-chmod +x quick_run_presinq.sh
-./quick_run_presinq.sh
+# Run (CPU)
+python presinq_qwen35_cpu.py \
+  --model_name Qwen/Qwen3.5-0.8B \
+  --output_dir ./qwen35-0.8b-presinq \
+  --n_repeat 2 --n_iter 4
 ```
 
-## Requirements
-
-- NVIDIA GPU with CUDA (8GB+ VRAM recommended)
-- Python 3.8+
-- ~10GB disk space
-
-## Output
-
-```
-./qwen35_08b_presinq_gguf/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf
-```
-
-## Usage
+## Convert to GGUF
 
 ```bash
-# Chat with llama.cpp
-./llama.cpp/build/bin/llama-cli -m ./qwen35_08b_presinq_gguf/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf
+# Clone llama.cpp
+git clone https://github.com/ggerganov/llama.cpp.git
 
-# Start server
-./llama.cpp/build/bin/llama-server -m ./qwen35_08b_presinq_gguf/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf --port 8080
+# Convert to FP16
+python llama.cpp/convert_hf_to_gguf.py ./qwen35-0.8b-presinq \
+  --outfile qwen35-0.8b-presinq-f16.gguf --outtype f16
+
+# Quantize to Q4_K_M
+./llama.cpp/llama-quantize qwen35-0.8b-presinq-f16.gguf \
+  qwen35-0.8b-presinq-Q4_K_M.gguf Q4_K_M
 ```
 
-## References
+## Available Models
 
+| Model | HuggingFace |
+|-------|-------------|
+| Qwen3.5-0.8B | [Materap/Qwen3.5-0.8B-PreSINQ-GGUF](https://huggingface.co/Materap/Qwen3.5-0.8B-PreSINQ-GGUF) |
+
+## Also See
+
+- [Qwen2.5-PreSINQ](https://github.com/bopalvelut-prog/Qwen2.5-PreSINQ) - PreSINQ for Qwen2.5-0.5B
 - [SINQ Paper](https://arxiv.org/abs/2509.22944)
 - [Huawei CSL SINQ](https://github.com/huawei-csl/SINQ)
-- [PreSINQ GGUF Collection](https://huggingface.co/collections/huawei-csl/presinq-gguf)
