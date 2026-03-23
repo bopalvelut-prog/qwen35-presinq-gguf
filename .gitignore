@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+venv/
+presinq_env/
+
+# Models
+*.gguf
+*.bin
+*.safetensors
+models/
+
+# SINQ and llama.cpp (cloned repos)
+SINQ/
+llama.cpp/
+
+# Output directories
+qwen35_08b_presinq_gguf/
+qwen35_08b_presinq_output/
+tmp_best_presinq_awq_models/
+
+# Hugging Face
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
