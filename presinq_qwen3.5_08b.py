@@ -13,7 +13,7 @@ Requirements:
 - transformers, tqdm, numpy
 
 Usage:
-    python presinq_qwen35_08b.py --model_name Qwen/Qwen3.5-0.8B --save_to_disk
+    python presinq_qwen3.5_08b.py --model_name Qwen/Qwen3.5-0.8B --save_to_disk
 
 Author: Adapted from huawei-csl/SINQ repository
 """
@@ -121,7 +121,7 @@ def get_layer_prefix(model):
 # PreSINQ Application for Qwen3.5
 # ============================================================================
 
-def absorb_sink_scale_qwen35(model, normalize_outproj=False, n_gqa_groups=2, 
+def absorb_sink_scale_qwen3_5(model, normalize_outproj=False, n_gqa_groups=2,
                               group_size=64, n_iter=4):
     """
     Apply PreSINQ normalization to Qwen3.5 model.
@@ -210,12 +210,12 @@ def absorb_sink_scale_qwen35(model, normalize_outproj=False, n_gqa_groups=2,
             ).to(dev)
 
 
-def pre_sinq_qwen35(model, normalize_outproj=False, n_gqa_groups=2, 
+def pre_sinq_qwen3_5(model, normalize_outproj=False, n_gqa_groups=2, 
                      n_repeat=3, group_size=64, n_iter=4):
     """Apply PreSINQ multiple times to Qwen3.5 model."""
     for i in range(n_repeat):
         print(f"\nPreSINQ pass {i+1}/{n_repeat}")
-        absorb_sink_scale_qwen35(
+        absorb_sink_scale_qwen3_5(
             model,
             normalize_outproj=normalize_outproj,
             n_gqa_groups=n_gqa_groups,
@@ -315,7 +315,7 @@ def main():
     parser.add_argument(
         "--output_dir",
         type=str,
-        default="./qwen35_08b_presinq_gguf",
+        default="./qwen3.5_08b_presinq_gguf",
         help="Output directory for the PreSINQ GGUF model"
     )
     parser.add_argument(
@@ -403,7 +403,7 @@ def main():
     
     # Step 2: Apply PreSINQ
     print("\n[Step 2/4] Applying PreSINQ normalization...")
-    pre_sinq_qwen35(
+    pre_sinq_qwen3_5(
         model,
         normalize_outproj=args.normalize_outproj,
         n_gqa_groups=2,

@@ -49,7 +49,7 @@ fi
 echo "GPU detected: $(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)"
 
 # Create output directory
-OUTPUT_DIR="./qwen35_08b_presinq_gguf"
+OUTPUT_DIR="./qwen3.5_08b_presinq_gguf"
 mkdir -p "$OUTPUT_DIR"
 
 # Run PreSINQ with optimized settings
@@ -60,7 +60,7 @@ echo "  Quantization: Q4_K_M"
 echo "  Output: $OUTPUT_DIR"
 echo ""
 
-python presinq_qwen35_08b.py \
+python presinq_qwen3.5_08b.py \
     --model_name "Qwen/Qwen3.5-0.8B" \
     --output_dir "$OUTPUT_DIR" \
     --quant_type "Q4_K_M" \

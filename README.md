@@ -23,7 +23,7 @@ PreSINQ applies normalization to:
 
 ## CPU-Compatible Script
 
-`presinq_qwen35_cpu.py` - Works without CUDA GPU.
+`presinq_qwen3.5_cpu.py` - Works without CUDA GPU.
 
 ```bash
 # Clone dependencies
@@ -33,9 +33,9 @@ git clone https://github.com/huawei-csl/SINQ.git
 pip install torch transformers tqdm numpy accelerate sentencepiece
 
 # Run (CPU)
-python presinq_qwen35_cpu.py \
+python presinq_qwen3.5_cpu.py \
   --model_name Qwen/Qwen3.5-0.8B \
-  --output_dir ./qwen35-0.8b-presinq \
+  --output_dir ./qwen3.5-0.8b-presinq \
   --n_repeat 2 --n_iter 4
 ```
 
@@ -46,12 +46,12 @@ python presinq_qwen35_cpu.py \
 git clone https://github.com/ggerganov/llama.cpp.git
 
 # Convert to FP16
-python llama.cpp/convert_hf_to_gguf.py ./qwen35-0.8b-presinq \
-  --outfile qwen35-0.8b-presinq-f16.gguf --outtype f16
+python llama.cpp/convert_hf_to_gguf.py ./qwen3.5-0.8b-presinq \
+  --outfile qwen3.5-0.8b-presinq-f16.gguf --outtype f16
 
 # Quantize to Q4_K_M
-./llama.cpp/llama-quantize qwen35-0.8b-presinq-f16.gguf \
-  qwen35-0.8b-presinq-Q4_K_M.gguf Q4_K_M
+./llama.cpp/llama-quantize qwen3.5-0.8b-presinq-f16.gguf \
+  qwen3.5-0.8b-presinq-Q4_K_M.gguf Q4_K_M
 ```
 
 ## Available Models

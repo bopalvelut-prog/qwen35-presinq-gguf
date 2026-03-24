@@ -99,7 +99,7 @@ def has_mlp(layer):
     return hasattr(layer, "mlp") and hasattr(layer.mlp, "gate_proj")
 
 
-def pre_sinq_qwen35(model, n_repeat=3, group_size=64, n_iter=4):
+def pre_sinq_qwen3_5(model, n_repeat=3, group_size=64, n_iter=4):
     """
     Apply Pre-SINQ to Qwen3.5 models.
     Handles mixed linear_attention + full_attention architecture.
@@ -208,7 +208,7 @@ def pre_sinq_qwen35(model, n_repeat=3, group_size=64, n_iter=4):
 def main():
     parser = argparse.ArgumentParser(description="Pre-SINQ for Qwen3.5 (CPU mode)")
     parser.add_argument("--model_name", type=str, default="Qwen/Qwen3.5-0.8B")
-    parser.add_argument("--output_dir", type=str, default="./qwen35-0.8b-presinq")
+    parser.add_argument("--output_dir", type=str, default="./qwen3.5-0.8b-presinq")
     parser.add_argument("--group_size", type=int, default=64)
     parser.add_argument("--n_iter", type=int, default=4)
     parser.add_argument("--n_repeat", type=int, default=2)
@@ -235,7 +235,7 @@ def main():
 
     # Apply Pre-SINQ
     print("\nApplying Pre-SINQ...")
-    model = pre_sinq_qwen35(
+    model = pre_sinq_qwen3_5(
         model,
         n_repeat=args.n_repeat,
         group_size=args.group_size,
@@ -262,11 +262,11 @@ To convert to GGUF, use llama.cpp:
 
 2. Convert to GGUF FP16:
    python llama.cpp/convert_hf_to_gguf.py {args.output_dir} \\
-     --outfile qwen35-0.8b-presinq-f16.gguf --outtype f16
+     --outfile qwen3.5-0.8b-presinq-f16.gguf --outtype f16
 
 3. Quantize to Q4_K_M:
-   ./llama.cpp/llama-quantize qwen35-0.8b-presinq-f16.gguf \\
-     qwen35-0.8b-presinq-Q4_K_M.gguf Q4_K_M
+   ./llama.cpp/llama-quantize qwen3.5-0.8b-presinq-f16.gguf \\
+     qwen3.5-0.8b-presinq-Q4_K_M.gguf Q4_K_M
 """)
 
     print("\nPre-SINQ complete!")

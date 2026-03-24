@@ -15,7 +15,7 @@
 #   ./upload_to_hf.sh [your-username] [repo-name]
 #
 # Example:
-#   ./upload_to_hf.sh bopalv qwen35-08b-presinq-gguf
+#   ./upload_to_hf.sh bopalv qwen3.5-08b-presinq-gguf
 #
 # ============================================================================
 
@@ -23,7 +23,7 @@ set -e
 
 # Default values
 DEFAULT_USERNAME="bopalv"
-DEFAULT_REPO="qwen35-08b-presinq-gguf"
+DEFAULT_REPO="qwen3.5-08b-presinq-gguf"
 
 # Parse arguments
 USERNAME=${1:-$DEFAULT_USERNAME}
@@ -51,7 +51,7 @@ if ! huggingface-cli whoami &> /dev/null; then
 fi
 
 # Find GGUF model
-GGUF_MODEL="./qwen35_08b_presinq_gguf/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
+GGUF_MODEL="./qwen3.5_08b_presinq_gguf/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
 
 if [ ! -f "$GGUF_MODEL" ]; then
     echo "ERROR: GGUF model not found at $GGUF_MODEL"
@@ -105,8 +105,8 @@ huggingface-cli download $USERNAME/$REPO_NAME Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf -
 echo \"FROM ./Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf\" > Modelfile
 
 # Create and run
-ollama create qwen35-presinq -f Modelfile
-ollama run qwen35-presinq
+ollama create qwen3.5-presinq -f Modelfile
+ollama run qwen3.5-presinq
 \`\`\`
 
 ## Performance

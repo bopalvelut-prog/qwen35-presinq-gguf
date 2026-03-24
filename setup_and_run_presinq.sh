@@ -146,11 +146,11 @@ run_presinq() {
     print_status "Running PreSINQ quantization..."
     
     # Create output directory
-    OUTPUT_DIR="./qwen35_08b_presinq_output"
+    OUTPUT_DIR="./qwen3.5_08b_presinq_output"
     mkdir -p "$OUTPUT_DIR"
     
     # Run PreSINQ with optimized settings for Qwen3.5-0.8B
-    python presinq_qwen35_08b.py \
+    python presinq_qwen3.5_08b.py \
         --model_name "Qwen/Qwen3.5-0.8B" \
         --output_dir "$OUTPUT_DIR" \
         --quant_type "Q4_K_M" \
@@ -167,7 +167,7 @@ run_presinq() {
 test_model() {
     print_status "Testing the PreSINQ GGUF model..."
     
-    GGUF_MODEL="./qwen35_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
+    GGUF_MODEL="./qwen3.5_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
     
     if [ -f "$GGUF_MODEL" ]; then
         echo ""
@@ -216,15 +216,15 @@ main() {
     echo "=========================================="
     echo ""
     echo "Your PreSINQ GGUF model is ready at:"
-    echo "  ./qwen35_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
+    echo "  ./qwen3.5_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
     echo ""
     echo "To use the model:"
-    echo "  ./llama.cpp/build/bin/llama-cli -m ./qwen35_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
+    echo "  ./llama.cpp/build/bin/llama-cli -m ./qwen3.5_08b_presinq_output/Qwen3.5-0.8B-PreSINQ-Q4_K_M.gguf"
     echo ""
     echo "To upload to Hugging Face:"
     echo "  pip install huggingface_hub"
     echo "  huggingface-cli login"
-    echo "  huggingface-cli upload qwen35_08b_presinq ./qwen35_08b_presinq_output"
+    echo "  huggingface-cli upload qwen3.5_08b_presinq ./qwen3.5_08b_presinq_output"
     echo ""
 }
 
