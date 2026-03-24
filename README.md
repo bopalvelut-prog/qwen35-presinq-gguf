@@ -60,6 +60,18 @@ python llama.cpp/convert_hf_to_gguf.py ./qwen3.5-0.8b-presinq \
 |-------|-------------|
 | Qwen3.5-0.8B | [Materap/Qwen3.5-0.8B-PreSINQ-GGUF](https://huggingface.co/Materap/Qwen3.5-0.8B-PreSINQ-GGUF) |
 
+## Pre-built GGUF
+
+A Q4_K_M quantized GGUF is available: `qwen3.5-presinq-0.8b.gguf` (504 MB)
+
+```bash
+# Download from HuggingFace
+huggingface-cli download diodel/Qwen3.5-0.8B-Q4_K_M-GGUF qwen3.5-0.8b-Q4_K_M.gguf --local-dir .
+
+# Or use with llama.cpp
+./llama.cpp/build/bin/llama-cli -m qwen3.5-presinq-0.8b.gguf -p "Hello, how are you?"
+```
+
 ## Also See
 
 - [Qwen2.5-PreSINQ](https://github.com/bopalvelut-prog/Qwen2.5-PreSINQ) - PreSINQ for Qwen2.5-0.5B
